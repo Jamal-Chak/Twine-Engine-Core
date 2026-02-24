@@ -1,0 +1,17 @@
+{
+  "layers": {
+    "core": [],
+    "analysis": ["core"],
+    "interfaces": ["core", "analysis"]
+  },
+  "rules": {
+    "noCircular": true,
+    "noOrphans": true,
+    "maxDepth": 5
+  },
+  "severity": {
+    "error": ["noCircular"],
+    "warning": ["noOrphans", "maxDepth"],
+    "info": []
+  }
+}
