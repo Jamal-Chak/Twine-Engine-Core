@@ -1,7 +1,9 @@
 import path from "path";
+import { PathResolver } from "./PathResolver";
 
 export interface GraphNode {
   id: string;
+  meta?: any;
 }
 
 export interface GraphEdge {
@@ -15,22 +17,18 @@ export interface DependencyGraph {
   cycles: string[][];
 }
 
+export interface FileStructure {
+  file: string;
+  imports: { module: string; type?: string }[];
+}
+
 export function buildDependencyGraph(
   files: string[],
-  structure: { file: string; imports: { module: string; type?: string }[] }[],
+  structure: FileStructure[],
   rootPath: string
 ): DependencyGraph {
+  const resolver = new PathResolver(rootPath);
   const normalizedFiles = files.map((f) => path.resolve(rootPath, f));
-  const fileSet = new Set(normalizedFiles);
-
-  const fileVariants = new Map<string, string>();
-  normalizedFiles.forEach((f) => {
-    fileVariants.set(f, f);
-    fileVariants.set(f + ".ts", f);
-    fileVariants.set(f + ".js", f);
-    fileVariants.set(path.join(f, "index.ts"), f);
-    fileVariants.set(path.join(f, "index.js"), f);
-  });
 
   const nodes: GraphNode[] = normalizedFiles.map((file) => ({
     id: file,
@@ -41,23 +39,14 @@ export function buildDependencyGraph(
   structure.forEach(({ file, imports }) => {
     const absoluteFile = path.resolve(rootPath, file);
 
-    imports.forEach(({ module, type }) => {
-      if (type === "relative" || module.startsWith(".")) {
-        const resolvedPath = path.resolve(path.dirname(absoluteFile), module);
+    imports.forEach(({ module }) => {
+      const resolvedTarget = resolver.resolve(module, absoluteFile);
 
-        const match =
-          fileVariants.get(resolvedPath) ||
-          fileVariants.get(resolvedPath + ".ts") ||
-          fileVariants.get(resolvedPath + ".js") ||
-          fileVariants.get(path.join(resolvedPath, "index.ts")) ||
-          fileVariants.get(path.join(resolvedPath, "index.js"));
-
-        if (match) {
-          edges.push({
-            from: absoluteFile,
-            to: match,
-          });
-        }
+      if (resolvedTarget) {
+        edges.push({
+          from: absoluteFile,
+          to: resolvedTarget,
+        });
       }
     });
   });
@@ -81,7 +70,10 @@ export function detectCycles(
     if (!adjacencyMap.has(from)) {
       adjacencyMap.set(from, []);
     }
-    adjacencyMap.get(from)!.push(to);
+    const current = adjacencyMap.get(from)!;
+    if (!current.includes(to)) {
+      current.push(to);
+    }
   });
 
   const visited = new Set<string>();

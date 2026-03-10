@@ -1,0 +1,142 @@
+digraph DependencyGraph {
+  rankdir="LR";
+  node [shape="box", style="rounded,filled", fillcolor="#f0f0f0", fontname="Arial"];
+  edge [color="#888888"];
+
+  subgraph cluster_twine-engine-core {
+    label = "twine-engine-core";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\jest.config.js" [label="jest.config.js"];
+  }
+  subgraph cluster_analysis {
+    label = "analysis";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\analysis\contextBuilder.ts" [label="contextBuilder.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\analysis\diffEngine.ts" [label="diffEngine.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\analysis\impactAnalysis.ts" [label="impactAnalysis.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\analysis\orphanDetector.ts" [label="orphanDetector.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\analysis\snapshotManager.ts" [label="snapshotManager.ts"];
+  }
+  subgraph cluster_cli {
+    label = "cli";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" [label="index.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\cli\OutputFormatter.ts" [label="OutputFormatter.ts"];
+  }
+  subgraph cluster_config {
+    label = "config";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\core\config\TwineConfig.ts" [label="TwineConfig.ts"];
+  }
+  subgraph cluster_extractor {
+    label = "extractor";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\core\extractor\importExtractor.ts" [label="importExtractor.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\extractor\importExtractor.ts" [label="importExtractor.ts"];
+  }
+  subgraph cluster_graph {
+    label = "graph";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts" [label="dependencyGraph.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\graph\GraphExporter.ts" [label="GraphExporter.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\graph\PathResolver.ts" [label="PathResolver.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\graph\dependencyGraph.ts" [label="dependencyGraph.ts"];
+  }
+  subgraph cluster_rules {
+    label = "rules";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.test.ts" [label="MaxDependencyDepthRule.test.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts" [label="MaxDependencyDepthRule.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.test.ts" [label="NoCircularDependencyRule.test.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts" [label="NoCircularDependencyRule.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCrossLayerRule.ts" [label="NoCrossLayerRule.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.test.ts" [label="NoOrphanFilesRule.test.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts" [label="NoOrphanFilesRule.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts" [label="Rule.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.test.ts" [label="RuleEngine.test.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts" [label="RuleEngine.ts"];
+  }
+  subgraph cluster_scanner {
+    label = "scanner";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\core\scanner\fileScanner.ts" [label="fileScanner.ts"];
+    "C:\Users\Administrator\twine-engine-core\src\scanner\fileScanner.ts" [label="fileScanner.ts"];
+  }
+  subgraph cluster_src {
+    label = "src";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\index.ts" [label="index.ts"];
+  }
+  subgraph cluster_server {
+    label = "server";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" [label="index.ts"];
+  }
+  subgraph cluster_performance {
+    label = "performance";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\performance\optimizer.ts" [label="optimizer.ts"];
+  }
+  subgraph cluster_visualization {
+    label = "visualization";
+    style = "dotted";
+    "C:\Users\Administrator\twine-engine-core\src\visualization\graphVisualizer.ts" [label="graphVisualizer.ts"];
+  }
+  "C:\Users\Administrator\twine-engine-core\src\analysis\contextBuilder.ts" -> "C:\Users\Administrator\twine-engine-core\src\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\analysis\diffEngine.ts" -> "C:\Users\Administrator\twine-engine-core\src\analysis\snapshotManager.ts";
+  "C:\Users\Administrator\twine-engine-core\src\analysis\impactAnalysis.ts" -> "C:\Users\Administrator\twine-engine-core\src\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\analysis\orphanDetector.ts" -> "C:\Users\Administrator\twine-engine-core\src\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\analysis\snapshotManager.ts" -> "C:\Users\Administrator\twine-engine-core\src\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\scanner\fileScanner.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\extractor\importExtractor.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCrossLayerRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\config\TwineConfig.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\cli\OutputFormatter.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\GraphExporter.ts";
+  "C:\Users\Administrator\twine-engine-core\src\cli\OutputFormatter.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\PathResolver.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\graph\GraphExporter.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCrossLayerRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCrossLayerRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.test.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\Rule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\scanner\fileScanner.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\extractor\importExtractor.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCrossLayerRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\config\TwineConfig.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\scanner\fileScanner.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\extractor\importExtractor.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\graph\dependencyGraph.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\RuleEngine.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoCircularDependencyRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\NoOrphanFilesRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\rules\MaxDependencyDepthRule.ts";
+  "C:\Users\Administrator\twine-engine-core\src\interfaces\server\index.ts" -> "C:\Users\Administrator\twine-engine-core\src\core\config\TwineConfig.ts";
+  "C:\Users\Administrator\twine-engine-core\src\visualization\graphVisualizer.ts" -> "C:\Users\Administrator\twine-engine-core\src\graph\dependencyGraph.ts";
+}

@@ -1,0 +1,55 @@
+name: TwineEngine Architecture Check
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  analyze:
+    name: Run Architecture Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Required to get full git history for diffing
+
+      - name: Get Changed Files
+        id: changed-files
+        run: |
+          git fetch origin ${{ github.base_ref }}:${{ github.base_ref }}
+          echo "CHANGED_FILES=$(git diff --name-only ${{ github.base_ref }} ${{ github.sha }} | tr '\n' ' ')" >> $GITHUB_ENV
+          echo "Changed files: $CHANGED_FILES"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run TwineEngine Analysis
+        id: twine
+        run: |
+          # Run the engine and output the result as markdown
+          npm run -s twine check -- --format markdown > twine-report.md
+        # Even if the architecture score fails, we want to continue so we can post the comment
+        continue-on-error: true
+
+      - name: Comment on PR
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: twine-engine-report
+          path: twine-report.md
+
+      - name: Enforce Architecture Status
+        if: steps.twine.outcome == 'failure'
+        run: |
+          echo "Architecture checks failed! Please review the PR comment for details."
+          exit 1

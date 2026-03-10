@@ -8,6 +8,7 @@ import { RuleEngine } from "./core/rules/RuleEngine";
 import { NoCircularDependencyRule } from "./core/rules/NoCircularDependencyRule";
 import { NoOrphanFilesRule } from "./core/rules/NoOrphanFilesRule";
 import { MaxDependencyDepthRule } from "./core/rules/MaxDependencyDepthRule";
+import { NoCrossLayerRule } from "./core/rules/NoCrossLayerRule";
 import { TwineConfig } from "./core/config/TwineConfig";
 
 const app = express();
@@ -80,8 +81,11 @@ app.get("/check", (req, res) => {
   if (config.isRuleEnabled("maxDepth")) {
     engine.addRule(new MaxDependencyDepthRule(config.getMaxDepth()));
   }
+  if (config.isRuleEnabled("noCrossLayer")) {
+    engine.addRule(new NoCrossLayerRule(config.getLayers()));
+  }
 
-  const result = engine.execute(graph);
+  const result = engine.execute(graph, targetPath, config);
 
   res.status(result.passed ? 200 : 400).json(result);
 });

@@ -1,20 +1,29 @@
 import { DependencyGraph } from "../graph/dependencyGraph";
 import { Rule, RuleResult, RuleViolation } from "./Rule";
+import { SuggestionEngine } from "../analysis/SuggestionEngine";
+import { TwineConfig } from "../config/TwineConfig";
 
 export class MaxDependencyDepthRule implements Rule {
   name = "MaxDependencyDepth";
   severity: "warning" = "warning";
+  weight = 5;
   maxDepth: number;
 
   constructor(maxDepth: number = 5) {
     this.maxDepth = maxDepth;
   }
 
-  validate(graph: DependencyGraph): RuleResult {
+  meta = {
+    description: "Limits how deep a dependency chain can go to promote modularity.",
+    docsLink: "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/max-depth.md"
+  };
+
+  evaluate(graph: DependencyGraph, config: TwineConfig): RuleResult {
+    const customSeverity = config.getCustomSeverity(this.name) || this.severity;
     const violations: RuleViolation[] = [];
     const adjacencyMap = new Map<string, string[]>();
 
-    graph.nodes.forEach((node) => adjacencyMap.set(node.id, []));
+    graph.nodes.forEach((node: any) => adjacencyMap.set(node.id, []));
     graph.edges.forEach(({ from, to }: { from: string; to: string }) => {
       adjacencyMap.get(from)?.push(to);
     });
@@ -41,13 +50,18 @@ export class MaxDependencyDepthRule implements Rule {
       return depth;
     };
 
-    graph.nodes.forEach((node) => {
+    graph.nodes.forEach((node: any) => {
       const depth = calculateDepth(node.id);
       if (depth > this.maxDepth) {
+        const reason = `Dependency depth ${depth} exceeds max ${this.maxDepth}`;
+        const { problem, whyItMatters, suggestedFix } = SuggestionEngine.getSuggestion(this.name, reason);
         violations.push({
           node: node.id,
-          reason: `Dependency depth ${depth} exceeds max ${this.maxDepth}`,
-          severity: this.severity,
+          reason,
+          severity: customSeverity,
+          problem,
+          whyItMatters,
+          suggestion: suggestedFix
         });
       }
     });
@@ -56,7 +70,10 @@ export class MaxDependencyDepthRule implements Rule {
       ruleName: this.name,
       passed: violations.length === 0,
       violations,
-      severity: this.severity,
+      severity: customSeverity,
+      weight: this.weight,
+      durationMs: 0,
+      meta: this.meta
     };
   }
 }

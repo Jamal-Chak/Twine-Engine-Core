@@ -1,0 +1,905 @@
+{
+  "files": {
+    "C:\\Users\\Administrator\\twine-engine-core\\dashboard\\app.js": {
+      "hash": "766337a2fa9494b1a9cb772c509c081e",
+      "imports": [],
+      "mtime": 1773115501797.4443
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\jest.config.js": {
+      "hash": "559d70133da46a5bf1decb1d89066295",
+      "imports": [],
+      "mtime": 1771869415520.2295
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts": {
+      "hash": "e272a534f1345fcb888754ddf7228f56",
+      "imports": [
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "../core/scanner/fileScanner",
+          "type": "relative"
+        },
+        {
+          "module": "../core/extractor/importExtractor",
+          "type": "relative"
+        },
+        {
+          "module": "../core/graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/NoCircularDependencyRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/NoOrphanFilesRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/MaxDependencyDepthRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/NoCrossLayerRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/config/TwineConfig",
+          "type": "relative"
+        },
+        {
+          "module": "./OutputFormatter",
+          "type": "relative"
+        },
+        {
+          "module": "../core/graph/GraphExporter",
+          "type": "relative"
+        },
+        {
+          "module": "../core/analysis/AnalysisCache",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/RuleLoader",
+          "type": "relative"
+        },
+        {
+          "module": "../core/analysis/ScoringEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../core/storage/HistoryManager",
+          "type": "relative"
+        },
+        {
+          "module": "../core/auth/LicenseManager",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772946237591.1812
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\OutputFormatter.ts": {
+      "hash": "69a4a5ff3025ba515f3ff090d87caaef",
+      "imports": [
+        {
+          "module": "../core/rules/RuleEngine",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772733735484.8994
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\AnalysisCache.ts": {
+      "hash": "4755ffb2cf7c19dd264dbf5afa3eb0f3",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "crypto",
+          "type": "node_module"
+        },
+        {
+          "module": "../extractor/importExtractor",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772374951913.274
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts": {
+      "hash": "5a913e0b3a32285baf797fcbec48f0c1",
+      "imports": [
+        {
+          "module": "../rules/RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945691025.1294
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts": {
+      "hash": "93388dda8af9f433a58fc1f9aef32725",
+      "imports": [
+        {
+          "module": "../auth/LicenseManager",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945692368.4841
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts": {
+      "hash": "fc754deba4b8a7b958b20a6e0d10a13b",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772736595898.802
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts": {
+      "hash": "18b9f464fab8ced8dcf4d409ec3f212d",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772947498736.563
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.test.ts": {
+      "hash": "5dd9af5b027645d46f10eedd88a05f09",
+      "imports": [
+        {
+          "module": "./importExtractor",
+          "type": "relative"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772372042692.7236
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts": {
+      "hash": "1bac4146e454b3e73edfa5d1362737fc",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "typescript",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772370870755.0244
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts": {
+      "hash": "3abff788053a4b0d45371be3ef90b152",
+      "imports": [
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "./PathResolver",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772737391394.6924
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\GraphExporter.ts": {
+      "hash": "8bf5b09e8efcc3dabae392400fcb88c1",
+      "imports": [
+        {
+          "module": "./dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772371411388.691
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.test.ts": {
+      "hash": "67d5ddb924199f023e0106c92bc3352a",
+      "imports": [
+        {
+          "module": "./PathResolver",
+          "type": "relative"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772372037742.4639
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.ts": {
+      "hash": "760d62bf46dca86561b2540a28e9db1a",
+      "imports": [
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772376300238.339
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\import\\RepositoryFetcher.ts": {
+      "hash": "6eca08585d956f1cdbba3bf1e63ab843",
+      "imports": [
+        {
+          "module": "child_process",
+          "type": "node_module"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "os",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1773116826976.4163
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.test.ts": {
+      "hash": "cdccc59370c01f78f99aac632e732387",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./MaxDependencyDepthRule",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945692987.5022
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts": {
+      "hash": "d8dca8fe6bfc7528489ba00010a4257e",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../analysis/SuggestionEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945693330.875
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.test.ts": {
+      "hash": "365f5b9721353cadda8d908ca58371f3",
+      "imports": [
+        {
+          "module": "./NoCircularDependencyRule",
+          "type": "relative"
+        },
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945693479.323
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts": {
+      "hash": "6aac95fddf214726b406710206092b79",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../analysis/SuggestionEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772946134453.4697
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.test.ts": {
+      "hash": "abee1f557bb30e6b22ae3642d828807b",
+      "imports": [
+        {
+          "module": "./NoCrossLayerRule",
+          "type": "relative"
+        },
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945693898.8176
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts": {
+      "hash": "2e1437b575c9b8527fb1eae988c8992f",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../analysis/SuggestionEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772945694537.0247
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.test.ts": {
+      "hash": "78cf31727d0f666c4c8b88bcd54c0762",
+      "imports": [
+        {
+          "module": "./NoOrphanFilesRule",
+          "type": "relative"
+        },
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945694906.4268
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts": {
+      "hash": "38c594000f4137cec22158bd19c8bb19",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../analysis/SuggestionEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772946150117.7205
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts": {
+      "hash": "3459b762afced7f03d9a132dbbb89e82",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945695440.816
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.test.ts": {
+      "hash": "31acff3f4169a9b28cfb79f1fa6d4115",
+      "imports": [
+        {
+          "module": "./RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        },
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945696288.1523
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts": {
+      "hash": "e2bcf77cb018847407ed4ac3ca5d08f5",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../config/TwineConfig",
+          "type": "relative"
+        },
+        {
+          "module": "../auth/LicenseManager",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945696610.882
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleLoader.ts": {
+      "hash": "236581067ee8dfbf8a765b32785c929c",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "./Rule",
+          "type": "relative"
+        },
+        {
+          "module": "../auth/LicenseManager",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945696721.827
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\scanner\\fileScanner.ts": {
+      "hash": "b394be2013b0f9b7d58916c4603f3abf",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772991013222.7773
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.test.ts": {
+      "hash": "ad59d128aba38394dbbf77afbdf9bde9",
+      "imports": [
+        {
+          "module": "./HistoryManager",
+          "type": "relative"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "os",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772945696984.6655
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts": {
+      "hash": "61639cdf5b9f1eadd5ed894c8a9c156e",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "../rules/RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../analysis/ScoringEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1773059657183.284
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\contextBuilder.ts": {
+      "hash": "b1aab40bf72365156985a19118d3160a",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1771749812397.9187
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\diffEngine.ts": {
+      "hash": "3a4fb9cdbda5eacb38f2511287b467fd",
+      "imports": [
+        {
+          "module": "./snapshotManager",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1771749763181.6057
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\impactAnalysis.ts": {
+      "hash": "d35c0825883e537bc37921b2bbfce655",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1771739260273.189
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\orphanDetector.ts": {
+      "hash": "d975af1dd64a371ebca2c104da15741d",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1771739204175.4766
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\snapshotManager.ts": {
+      "hash": "8746657cc3d157e34571555cc637f99e",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1771749713811.0762
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\extractor\\importExtractor.ts": {
+      "hash": "bea147a3b71533ef31c4c222535f836a",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1771529793212.421
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts": {
+      "hash": "5af82e0abe4115ac0206e11b756530af",
+      "imports": [
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1771530632190.1074
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\performance\\optimizer.ts": {
+      "hash": "64e5f47bf79905bf20605c52c25e8017",
+      "imports": [],
+      "mtime": 1771751232119.9685
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\scanner\\fileScanner.ts": {
+      "hash": "5c8e84c545416ff70e173f041a4b5927",
+      "imports": [
+        {
+          "module": "fs",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1771738192154.3445
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\visualization\\graphVisualizer.ts": {
+      "hash": "882d566ad1de2b7371f2ae2b2565dd2e",
+      "imports": [
+        {
+          "module": "../graph/dependencyGraph",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1771751074993.4485
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts": {
+      "hash": "21bff8282b1e78e0719c78d2fc000af7",
+      "imports": [
+        {
+          "module": "express",
+          "type": "node_module"
+        },
+        {
+          "module": "cors",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "./core/scanner/fileScanner",
+          "type": "relative"
+        },
+        {
+          "module": "./core/extractor/importExtractor",
+          "type": "relative"
+        },
+        {
+          "module": "./core/graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "./core/rules/RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "./core/rules/NoCircularDependencyRule",
+          "type": "relative"
+        },
+        {
+          "module": "./core/rules/NoOrphanFilesRule",
+          "type": "relative"
+        },
+        {
+          "module": "./core/rules/MaxDependencyDepthRule",
+          "type": "relative"
+        },
+        {
+          "module": "./core/rules/NoCrossLayerRule",
+          "type": "relative"
+        },
+        {
+          "module": "./core/config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945700389.7327
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts": {
+      "hash": "6ec254b037605b19ef4ea5db462aa21a",
+      "imports": [
+        {
+          "module": "express",
+          "type": "node_module"
+        },
+        {
+          "module": "cors",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "../../core/scanner/fileScanner",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/extractor/importExtractor",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/rules/RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/rules/NoCircularDependencyRule",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/rules/NoOrphanFilesRule",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/rules/MaxDependencyDepthRule",
+          "type": "relative"
+        },
+        {
+          "module": "../../core/config/TwineConfig",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772945701821.7847
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts": {
+      "hash": "a1f91289542ab9fe4fcaae60284b6422",
+      "imports": [
+        {
+          "module": "express",
+          "type": "node_module"
+        },
+        {
+          "module": "path",
+          "type": "node_module"
+        },
+        {
+          "module": "../core/config/TwineConfig",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/RuleEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/NoCircularDependencyRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/NoOrphanFilesRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/MaxDependencyDepthRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/NoCrossLayerRule",
+          "type": "relative"
+        },
+        {
+          "module": "../core/rules/RuleLoader",
+          "type": "relative"
+        },
+        {
+          "module": "../core/analysis/ScoringEngine",
+          "type": "relative"
+        },
+        {
+          "module": "../core/storage/HistoryManager",
+          "type": "relative"
+        },
+        {
+          "module": "../core/analysis/AnalysisCache",
+          "type": "relative"
+        },
+        {
+          "module": "../core/scanner/fileScanner",
+          "type": "relative"
+        },
+        {
+          "module": "../core/extractor/importExtractor",
+          "type": "relative"
+        },
+        {
+          "module": "../core/graph/dependencyGraph",
+          "type": "relative"
+        },
+        {
+          "module": "../core/auth/LicenseManager",
+          "type": "relative"
+        },
+        {
+          "module": "../core/import/RepositoryFetcher",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1773059666579.4526
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\twine_rules\\CustomPluginRule.ts": {
+      "hash": "6c2f8f343e7108722ebe67d3ab977fe5",
+      "imports": [
+        {
+          "module": "../src/core/rules/Rule",
+          "type": "relative"
+        }
+      ],
+      "mtime": 1772946163061.343
+    },
+    "C:\\Users\\Administrator\\twine-engine-core\\verify_dashboard.ts": {
+      "hash": "8c867789ae9ed070ab78c77f87ff19f8",
+      "imports": [
+        {
+          "module": "http",
+          "type": "node_module"
+        }
+      ],
+      "mtime": 1772549177774.9275
+    }
+  }
+}

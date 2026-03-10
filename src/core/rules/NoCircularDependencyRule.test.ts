@@ -1,7 +1,14 @@
 import { NoCircularDependencyRule } from "./NoCircularDependencyRule";
 import { DependencyGraph } from "../graph/dependencyGraph";
+import { TwineConfig } from "../config/TwineConfig";
 
 describe("NoCircularDependencyRule", () => {
+  const mockConfig = new TwineConfig({
+    customSeverity: {
+      "NoCircularDependency": "error",
+    },
+  });
+
   it("should pass when there are no cycles", () => {
     const graph: DependencyGraph = {
       nodes: [
@@ -17,7 +24,7 @@ describe("NoCircularDependencyRule", () => {
     };
 
     const rule = new NoCircularDependencyRule();
-    const result = rule.validate(graph);
+    const result = rule.evaluate(graph, mockConfig);
 
     expect(result.passed).toBe(true);
     expect(result.violations).toHaveLength(0);
@@ -39,7 +46,7 @@ describe("NoCircularDependencyRule", () => {
     };
 
     const rule = new NoCircularDependencyRule();
-    const result = rule.validate(graph);
+    const result = rule.evaluate(graph, mockConfig);
 
     expect(result.passed).toBe(false);
     expect(result.violations).toHaveLength(3);

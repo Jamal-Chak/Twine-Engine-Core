@@ -1,0 +1,775 @@
+{
+  "timestamp": "2026-03-09T08:48:47.012Z",
+  "score": 0,
+  "violationCount": 13,
+  "data": {
+    "passed": false,
+    "results": [
+      {
+        "ruleName": "NoCircularDependency",
+        "passed": true,
+        "violations": [],
+        "severity": "error",
+        "weight": 10,
+        "durationMs": 0,
+        "meta": {
+          "description": "Identifies import cycles that can lead to runtime issues and tight coupling.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-circular.md"
+        }
+      },
+      {
+        "ruleName": "NoOrphanFiles",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\dashboard\\app.js",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning",
+            "problem": "File has no inbound dependencies (orphaned)",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning",
+            "problem": "File has no inbound dependencies (orphaned)",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\verify_dashboard.ts",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning",
+            "problem": "File has no inbound dependencies (orphaned)",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          }
+        ],
+        "severity": "warning",
+        "weight": 5,
+        "durationMs": 0,
+        "meta": {
+          "description": "Detects files that are not imported by any other file in the project.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-orphans.md"
+        }
+      },
+      {
+        "ruleName": "MaxDependencyDepth",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning",
+            "problem": "Dependency depth 6 exceeds max 5",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.test.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning",
+            "problem": "Dependency depth 6 exceeds max 5",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning",
+            "problem": "Dependency depth 6 exceeds max 5",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          }
+        ],
+        "severity": "warning",
+        "weight": 5,
+        "durationMs": 2,
+        "meta": {
+          "description": "Limits how deep a dependency chain can go to promote modularity.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/max-depth.md"
+        }
+      },
+      {
+        "ruleName": "NoCrossLayer",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "severity": "error",
+            "problem": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "whyItMatters": "Architecture violations can lead to maintainability issues, increased coupling, and slower development.",
+            "suggestion": "Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          }
+        ],
+        "severity": "error",
+        "weight": 10,
+        "durationMs": 1,
+        "meta": {
+          "description": "Enforces strict boundaries between defined project layers.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-cross-layer.md"
+        }
+      }
+    ],
+    "summary": {
+      "totalViolations": 13,
+      "byRule": {
+        "NoCircularDependency": 0,
+        "NoOrphanFiles": 3,
+        "MaxDependencyDepth": 3,
+        "NoCrossLayer": 7
+      },
+      "bySeverity": {
+        "warning": 6,
+        "error": 7
+      },
+      "failedRules": [
+        "NoOrphanFiles",
+        "MaxDependencyDepth",
+        "NoCrossLayer"
+      ]
+    },
+    "severityScore": 100,
+    "totalDurationMs": 3,
+    "scoring": {
+      "score": 0,
+      "grade": "F",
+      "breakdown": {
+        "criticalViolations": 7,
+        "warningViolations": 6,
+        "infoViolations": 0
+      }
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\dashboard\\app.js"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\jest.config.js"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\OutputFormatter.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\AnalysisCache.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\GraphExporter.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\import\\RepositoryFetcher.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleLoader.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\scanner\\fileScanner.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.test.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\contextBuilder.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\diffEngine.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\impactAnalysis.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\orphanDetector.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\snapshotManager.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\extractor\\importExtractor.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\performance\\optimizer.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\scanner\\fileScanner.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\visualization\\graphVisualizer.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\twine_rules\\CustomPluginRule.ts"
+        },
+        {
+          "id": "C:\\Users\\Administrator\\twine-engine-core\\verify_dashboard.ts"
+        }
+      ],
+      "edges": [
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\scanner\\fileScanner.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\OutputFormatter.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\GraphExporter.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\AnalysisCache.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleLoader.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\OutputFormatter.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\AnalysisCache.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\GraphExporter.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\PathResolver.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\SuggestionEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleLoader.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleLoader.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.test.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\contextBuilder.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\diffEngine.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\snapshotManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\impactAnalysis.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\orphanDetector.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\analysis\\snapshotManager.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\visualization\\graphVisualizer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\experimental\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\scanner\\fileScanner.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\scanner\\fileScanner.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\interfaces\\server\\index.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\config\\TwineConfig.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\RuleLoader.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\ScoringEngine.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\analysis\\AnalysisCache.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\scanner\\fileScanner.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\extractor\\importExtractor.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\graph\\dependencyGraph.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\auth\\LicenseManager.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\import\\RepositoryFetcher.ts"
+        },
+        {
+          "from": "C:\\Users\\Administrator\\twine-engine-core\\twine_rules\\CustomPluginRule.ts",
+          "to": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\Rule.ts"
+        }
+      ],
+      "cycles": []
+    }
+  }
+}

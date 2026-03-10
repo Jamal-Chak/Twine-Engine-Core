@@ -15,19 +15,35 @@ export interface TwineConfigFile {
     warning?: string[];
     info?: string[];
   };
+  ruleWeights?: {
+    [ruleName: string]: number;
+  };
+  customSeverity?: {
+    [ruleName: string]: "error" | "warning" | "info" | "critical";
+  };
+  thresholds?: {
+    minScore?: number;
+    failOnCritical?: boolean;
+    failOnError?: boolean;
+    failOnWarning?: boolean;
+  };
 }
 
 export class TwineConfig {
   private config: TwineConfigFile;
 
-  constructor(configPath?: string) {
-    const searchPath = configPath || path.join(process.cwd(), "twine.config.json");
+  constructor(configPathOrObject?: string | TwineConfigFile) {
+    if (typeof configPathOrObject === "string" || configPathOrObject === undefined) {
+      const searchPath = configPathOrObject || path.join(process.cwd(), "twine.config.json");
 
-    if (fs.existsSync(searchPath)) {
-      const raw = fs.readFileSync(searchPath, "utf-8");
-      this.config = JSON.parse(raw);
+      if (fs.existsSync(searchPath)) {
+        const raw = fs.readFileSync(searchPath, "utf-8");
+        this.config = JSON.parse(raw);
+      } else {
+        this.config = this.getDefaults();
+      }
     } else {
-      this.config = this.getDefaults();
+      this.config = configPathOrObject;
     }
 
     this.validate();
@@ -62,9 +78,20 @@ export class TwineConfig {
   }
 
   isRuleEnabled(ruleName: string): boolean {
-    const rules = this.config.rules || {};
-    const key = this.camelToSnake(ruleName);
-    return rules[key as keyof typeof rules] !== false;
+    const rules = (this.config.rules as any) || {};
+    return rules[ruleName] !== false;
+  }
+
+  getRuleWeight(ruleName: string): number | undefined {
+    return this.config.ruleWeights?.[ruleName];
+  }
+
+  getCustomSeverity(ruleName: string): "error" | "warning" | "info" | "critical" | undefined {
+    return this.config.customSeverity?.[ruleName];
+  }
+
+  getThresholds() {
+    return this.config.thresholds || {};
   }
 
   private camelToSnake(str: string): string {

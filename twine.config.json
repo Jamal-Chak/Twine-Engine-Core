@@ -1,17 +1,47 @@
 {
   "layers": {
-    "core": [],
-    "analysis": ["core"],
-    "interfaces": ["core", "analysis"]
+    "core": [
+      "graph"
+    ],
+    "analysis": [
+      "core",
+      "graph"
+    ],
+    "interfaces": [
+      "core",
+      "analysis",
+      "server",
+      "cli"
+    ],
+    "server": [
+      "core",
+      "interfaces",
+      "graph"
+    ],
+    "cli": [
+      "core",
+      "interfaces",
+      "graph",
+      "analysis"
+    ],
+    "graph": [
+      "core"
+    ]
   },
   "rules": {
     "noCircular": true,
     "noOrphans": true,
-    "maxDepth": 5
+    "maxDepth": 5,
+    "noCrossLayer": true
   },
   "severity": {
-    "error": ["noCircular"],
-    "warning": ["noOrphans", "maxDepth"],
-    "info": []
+    "error": [
+      "noCircular",
+      "noCrossLayer"
+    ],
+    "warning": [
+      "noOrphans",
+      "maxDepth"
+    ]
   }
 }

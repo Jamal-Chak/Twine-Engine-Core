@@ -1,0 +1,181 @@
+{
+  "timestamp": "2026-03-07T17:28:23.304Z",
+  "score": 0,
+  "violationCount": 13,
+  "data": {
+    "passed": false,
+    "results": [
+      {
+        "ruleName": "NoCircularDependency",
+        "passed": true,
+        "violations": [],
+        "severity": "error",
+        "weight": 10,
+        "durationMs": 0,
+        "meta": {
+          "description": "Identifies import cycles that can lead to runtime issues and tight coupling.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-circular.md"
+        }
+      },
+      {
+        "ruleName": "NoOrphanFiles",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\dashboard\\app.js",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\verify_dashboard.ts",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          }
+        ],
+        "severity": "warning",
+        "weight": 5,
+        "durationMs": 1,
+        "meta": {
+          "description": "Detects files that are not imported by any other file in the project.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-orphans.md"
+        }
+      },
+      {
+        "ruleName": "MaxDependencyDepth",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.test.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          }
+        ],
+        "severity": "warning",
+        "weight": 5,
+        "durationMs": 1,
+        "meta": {
+          "description": "Limits how deep a dependency chain can go to promote modularity.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/max-depth.md"
+        }
+      },
+      {
+        "ruleName": "NoCrossLayer",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\MaxDependencyDepthRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCircularDependencyRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoCrossLayerRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\rules\\NoOrphanFilesRule.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "severity": "error",
+            "suggestion": "💡 Upgrade to TwineEngine Pro to unlock actionable refactoring advice for this violation."
+          }
+        ],
+        "severity": "error",
+        "weight": 10,
+        "durationMs": 0,
+        "meta": {
+          "description": "Enforces strict boundaries between defined project layers.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-cross-layer.md"
+        }
+      },
+      {
+        "ruleName": "CustomPluginRule",
+        "passed": true,
+        "violations": [],
+        "severity": "info",
+        "weight": 0,
+        "durationMs": 0,
+        "meta": {
+          "description": "A custom plugin rule example",
+          "docsLink": ""
+        }
+      }
+    ],
+    "summary": {
+      "totalViolations": 13,
+      "byRule": {
+        "NoCircularDependency": 0,
+        "NoOrphanFiles": 3,
+        "MaxDependencyDepth": 3,
+        "NoCrossLayer": 7,
+        "CustomPluginRule": 0
+      },
+      "bySeverity": {
+        "warning": 6,
+        "error": 7
+      },
+      "failedRules": [
+        "NoOrphanFiles",
+        "MaxDependencyDepth",
+        "NoCrossLayer"
+      ]
+    },
+    "severityScore": 100,
+    "totalDurationMs": 2,
+    "scoring": {
+      "score": 0,
+      "grade": "F",
+      "breakdown": {
+        "criticalViolations": 7,
+        "warningViolations": 6,
+        "infoViolations": 0
+      }
+    }
+  }
+}

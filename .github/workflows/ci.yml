@@ -1,0 +1,40 @@
+name: TwineEngine CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Run tests
+      run: npm test
+
+    - name: Build project
+      run: npm run build
+
+    - name: Run Twine Architecture Scan
+      run: |
+        npx ts-node src/cli/index.ts check --format sarif > twine-results.sarif
+      continue-on-error: true
+
+    - name: Upload Twine SARIF report
+      uses: github/codeql-action/upload-sarif@v2
+      with:
+        sarif_file: twine-results.sarif
+        category: twine-architecture-checks

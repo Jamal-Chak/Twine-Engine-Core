@@ -82,7 +82,7 @@ export function createServer() {
       engine.addRule(new MaxDependencyDepthRule(config.getMaxDepth()));
     }
 
-    const result = engine.execute(graph);
+    const result = engine.execute(graph, targetPath, config);
 
     res.status(result.passed ? 200 : 400).json(result);
   });

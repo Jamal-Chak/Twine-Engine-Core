@@ -1,0 +1,130 @@
+{
+  "timestamp": "2026-03-03T20:51:46.893Z",
+  "score": 45,
+  "violationCount": 8,
+  "data": {
+    "passed": false,
+    "results": [
+      {
+        "ruleName": "NoCircularDependency",
+        "passed": true,
+        "violations": [],
+        "severity": "error",
+        "weight": 10,
+        "durationMs": 1,
+        "meta": {
+          "description": "Identifies import cycles that can lead to runtime issues and tight coupling.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-circular.md"
+        }
+      },
+      {
+        "ruleName": "NoOrphanFiles",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\dashboard\\app.js",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning"
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning"
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\verify_dashboard.ts",
+            "reason": "File has no inbound dependencies (orphaned)",
+            "severity": "warning"
+          }
+        ],
+        "severity": "warning",
+        "weight": 5,
+        "durationMs": 4,
+        "meta": {
+          "description": "Detects files that are not imported by any other file in the project.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-orphans.md"
+        }
+      },
+      {
+        "ruleName": "MaxDependencyDepth",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\cli\\index.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning"
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Dependency depth 6 exceeds max 5",
+            "severity": "warning"
+          }
+        ],
+        "severity": "warning",
+        "weight": 5,
+        "durationMs": 3,
+        "meta": {
+          "description": "Limits how deep a dependency chain can go to promote modularity.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/max-depth.md"
+        }
+      },
+      {
+        "ruleName": "NoCrossLayer",
+        "passed": false,
+        "violations": [
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\core\\storage\\HistoryManager.ts",
+            "reason": "Illegal dependency from layer 'core' to layer 'analysis'. Allowed: [graph]",
+            "severity": "error"
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "severity": "error"
+          },
+          {
+            "node": "C:\\Users\\Administrator\\twine-engine-core\\src\\server\\dashboardServer.ts",
+            "reason": "Illegal dependency from layer 'server' to layer 'analysis'. Allowed: [core, interfaces, graph]",
+            "severity": "error"
+          }
+        ],
+        "severity": "error",
+        "weight": 10,
+        "durationMs": 3,
+        "meta": {
+          "description": "Enforces strict boundaries between defined project layers.",
+          "docsLink": "https://github.com/Jamal-Chak/Twine-Engine-Core/blob/main/docs/rules/no-cross-layer.md"
+        }
+      }
+    ],
+    "summary": {
+      "totalViolations": 8,
+      "byRule": {
+        "NoCircularDependency": 0,
+        "NoOrphanFiles": 3,
+        "MaxDependencyDepth": 2,
+        "NoCrossLayer": 3
+      },
+      "bySeverity": {
+        "warning": 5,
+        "error": 3
+      },
+      "failedRules": [
+        "NoOrphanFiles",
+        "MaxDependencyDepth",
+        "NoCrossLayer"
+      ]
+    },
+    "severityScore": 55,
+    "totalDurationMs": 11,
+    "scoring": {
+      "score": 45,
+      "grade": "D",
+      "breakdown": {
+        "criticalViolations": 3,
+        "warningViolations": 5,
+        "infoViolations": 0
+      }
+    }
+  }
+}

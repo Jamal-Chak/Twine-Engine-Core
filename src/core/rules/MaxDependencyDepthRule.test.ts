@@ -1,7 +1,17 @@
-import { MaxDependencyDepthRule } from "./MaxDependencyDepthRule";
 import { DependencyGraph } from "../graph/dependencyGraph";
+import { MaxDependencyDepthRule } from "./MaxDependencyDepthRule";
+import { TwineConfig } from "../config/TwineConfig";
 
 describe("MaxDependencyDepthRule", () => {
+  const mockConfig = new TwineConfig({
+    rules: {
+      maxDepth: 2,
+    },
+    customSeverity: {
+      "MaxDependencyDepth": "error",
+    },
+  });
+
   it("should pass when depth is within limit", () => {
     const graph: DependencyGraph = {
       nodes: [
@@ -17,7 +27,7 @@ describe("MaxDependencyDepthRule", () => {
     };
 
     const rule = new MaxDependencyDepthRule(5);
-    const result = rule.validate(graph);
+    const result = rule.evaluate(graph, mockConfig); // Pass mockConfig
 
     expect(result.passed).toBe(true);
     expect(result.violations).toHaveLength(0);
@@ -44,7 +54,7 @@ describe("MaxDependencyDepthRule", () => {
     };
 
     const rule = new MaxDependencyDepthRule(2);
-    const result = rule.validate(graph);
+    const result = rule.evaluate(graph, mockConfig); // Pass mockConfig
 
     expect(result.passed).toBe(false);
     expect(result.violations.length).toBeGreaterThan(0);
